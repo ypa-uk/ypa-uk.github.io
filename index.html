@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Professionals Association | UK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1a2744;
+  --navy-mid: #243358;
+  --navy-light: #2e4070;
+  --gold: #b8963e;
+  --gold-light: #d4af6a;
+  --cream: #f8f6f1;
+  --cream-dark: #ede9e0;
+  --white: #ffffff;
+  --text-dark: #1a2744;
+  --text-mid: #4a5568;
+  --text-light: #8a95a3;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Outfit', sans-serif;
+  --max: 1200px;
+  --t: 0.3s ease;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); font-weight: 300; color: var(--text-dark); background: var(--white); line-height: 1.7; overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(26,39,68,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(184,150,62,0.25); padding: 0 2rem; }
+.nav-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.nav-logo img { height: 38px; width: auto; }
+.nav-logo-name { font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--white); letter-spacing: 0.04em; display: block; }
+.nav-logo-sub { font-size: 10px; font-weight: 400; color: var(--gold-light); letter-spacing: 0.18em; text-transform: uppercase; display: block; }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a { font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.75); text-decoration: none; transition: color var(--t); }
+.nav-links a:hover { color: var(--gold-light); }
+.nav-cta { color: var(--gold-light) !important; border: 1px solid rgba(184,150,62,0.5); padding: 8px 20px; border-radius: 2px; transition: all var(--t) !important; }
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; border-color: var(--gold) !important; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); }
+.mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--navy); border-bottom: 1px solid rgba(184,150,62,0.2); padding: 1.5rem 2rem; z-index: 99; }
+.mobile-menu.open { display: block; }
+.mobile-menu a { display: block; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.mobile-menu a:last-child { border-bottom: none; }
+
+/* HERO */
+.hero { min-height: 100vh; background: var(--navy); display: flex; align-items: center; position: relative; overflow: hidden; padding: 120px 2rem 80px; }
+.hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(184,150,62,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(184,150,62,0.04) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; }
+.hero-glow { position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(184,150,62,0.08) 0%, transparent 70%); pointer-events: none; }
+.hero-inner { max-width: var(--max); margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+.eyebrow { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
+.hero h1 { font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--white); margin-bottom: 2rem; max-width: 780px; }
+.hero h1 em { font-style: italic; color: var(--gold-light); }
+.hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 500px; margin-bottom: 3rem; line-height: 1.85; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-gold { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); background: var(--gold); border: 1px solid var(--gold); padding: 15px 36px; border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: all var(--t); }
+.btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.btn-ghost { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); background: transparent; border: 1px solid rgba(255,255,255,0.25); padding: 15px 36px; border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; transition: all var(--t); }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+.hero-stats { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 520px; }
+.stat-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--gold-light); line-height: 1; margin-bottom: 6px; }
+.stat-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+/* SHARED SECTION STYLES */
+section { padding: 100px 2rem; }
+.section-inner { max-width: var(--max); margin: 0 auto; }
+.s-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
+.s-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+h2.s-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--text-dark); margin-bottom: 1.5rem; }
+h2.s-title em { font-style: italic; color: var(--navy-light); }
+h2.s-title-light { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--white); margin-bottom: 1.5rem; }
+h2.s-title-light em { font-style: italic; color: var(--gold-light); }
+.s-body { font-size: 15px; font-weight: 300; color: var(--text-mid); line-height: 1.85; max-width: 580px; }
+.s-body-light { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.55); line-height: 1.85; max-width: 580px; }
+.gold-line { width: 40px; height: 1px; background: var(--gold); margin: 2rem 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+
+/* ABOUT */
+.about { background: var(--cream); }
+.about-text p { font-size: 15px; font-weight: 300; color: var(--text-mid); line-height: 1.9; margin-bottom: 1.5rem; }
+.pullquote { font-family: var(--serif); font-size: 1.45rem; font-weight: 300; font-style: italic; color: var(--navy); line-height: 1.55; border-left: 2px solid var(--gold); padding-left: 1.5rem; margin: 2.5rem 0; }
+
+/* OFFER */
+.offer { background: var(--white); }
+.offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); margin-top: 4rem; }
+.offer-item { background: var(--white); padding: 2.5rem 2rem; transition: background var(--t); }
+.offer-item:hover { background: var(--cream); }
+.offer-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--cream-dark); line-height: 1; margin-bottom: 1rem; }
+.offer-title { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.75rem; }
+.offer-text { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.8; }
+
+/* SOCIETIES */
+.societies { background: var(--navy); }
+.soc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; }
+.soc-card { background: var(--navy); padding: 2rem 1.75rem; transition: background var(--t); }
+.soc-card:hover { background: var(--navy-mid); }
+.soc-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--white); margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
+.soc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+.soc-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 2px; }
+
+/* CALENDAR */
+.calendar { background: var(--cream); }
+.cal-row { display: grid; grid-template-columns: 80px 1fr; border-bottom: 1px solid var(--cream-dark); }
+.cal-row:first-child { border-top: 1px solid var(--cream-dark); }
+.cal-month { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; padding: 1.25rem 0; border-right: 1px solid var(--cream-dark); }
+.cal-event { font-size: 14px; font-weight: 300; color: var(--text-dark); padding: 1.25rem 0 1.25rem 2rem; }
+.cal-event span { font-size: 11px; color: var(--text-light); letter-spacing: 0.1em; text-transform: uppercase; margin-left: 8px; }
+
+/* LEADERSHIP */
+.leadership { background: var(--white); }
+.leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); }
+.leader-card { background: var(--white); padding: 2rem 1.5rem; transition: background var(--t); }
+.leader-card:hover { background: var(--cream); }
+.leader-soc { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+.leader-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--navy); line-height: 1.4; }
+
+/* APPLY */
+.apply { background: var(--navy); position: relative; overflow: hidden; }
+.apply-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(184,150,62,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(184,150,62,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+.apply-inner { position: relative; z-index: 1; }
+.criteria { margin-top: 2.5rem; }
+.criterion { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.criterion:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.crit-num { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--gold); min-width: 28px; line-height: 1.3; }
+.crit-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.8; }
+.crit-text strong { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
+
+/* FORM */
+.form-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,62,0.2); border-radius: 3px; padding: 2.5rem; }
+.form-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--white); margin-bottom: 0.5rem; }
+.form-sub { font-size: 12px; letter-spacing: 0.04em; color: rgba(255,255,255,0.4); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.form-input, .form-select, .form-textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 2px; padding: 11px 14px; font-family: var(--sans); font-size: 14px; font-weight: 300; color: var(--white); outline: none; transition: border-color var(--t); -webkit-appearance: none; appearance: none; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(184,150,62,0.6); }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+.form-select option { background: var(--navy); color: var(--white); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-submit { width: 100%; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); background: var(--gold); border: 1px solid var(--gold); padding: 15px; border-radius: 2px; cursor: pointer; margin-top: 0.5rem; transition: all var(--t); }
+.form-submit:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.form-note { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; margin-top: 1rem; }
+.form-success { display: none; text-align: center; padding: 3rem 2rem; }
+.success-icon { font-size: 2rem; color: var(--gold); margin-bottom: 1.5rem; }
+.form-success h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 300; color: var(--white); margin-bottom: 0.75rem; }
+.form-success p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+
+/* FOOTER */
+footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgba(184,150,62,0.2); }
+.footer-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.footer-logo img { height: 30px; }
+.footer-logo-text { font-family: var(--serif); font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.8); }
+.footer-tagline { font-size: 12px; font-weight: 300; color: rgba(255,255,255,0.3); line-height: 1.7; max-width: 220px; }
+.f-col-title { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.f-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.f-links a { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.45); text-decoration: none; transition: color var(--t); }
+.f-links a:hover { color: rgba(255,255,255,0.8); }
+.footer-bottom { max-width: var(--max); margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.footer-copy, .footer-affil { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 0.04em; }
+
+/* FADE IN */
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-stats { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <img src="YPA_Logo_2025_V3.jpeg" alt="YPA Logo">
+      <div>
+        <span class="nav-logo-name">Young Professionals Association</span>
+        <span class="nav-logo-sub">United Kingdom</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#societies">Societies</a></li>
+      <li><a href="#calendar">Programme</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#apply" class="nav-cta">Apply</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#societies" onclick="toggleMenu()">Societies</a>
+  <a href="#calendar" onclick="toggleMenu()">Programme</a>
+  <a href="#leadership" onclick="toggleMenu()">Leadership</a>
+  <a href="#apply" onclick="toggleMenu()">Apply</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Young Professionals Association &mdash; United Kingdom</div>
+    <h1>Bridging the gap between<br>university and your <em>dream career</em></h1>
+    <p class="hero-sub">The YPA equips ambitious young professionals across the UK with the skills, networks, and industry access required to compete for the most sought-after roles.</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-gold">Apply for Membership</a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">8</div>
+        <div class="stat-label">Industry Societies</div>
+      </div>
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Members UK-Wide</div>
+      </div>
+      <div>
+        <div class="stat-num">2025</div>
+        <div class="stat-label">Networking Trip</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="two-col">
+      <div class="fade-up">
+        <div class="s-label">About the YPA</div>
+        <h2 class="s-title">Closing a gap <em>that has persisted</em> for too long</h2>
+        <div class="gold-line"></div>
+        <p class="s-body">Most UK universities do not equip students with the practical tools needed to secure employment at top firms. Many graduates leave without a role — and, worse, do not realise this until it is too late.</p>
+      </div>
+      <div class="about-text fade-up">
+        <p>The Young Professionals Association was founded to change this. Inspired by the career societies of leading US universities — including BYU's Marriott School of Business — the YPA brings the same standard of professional preparation to young adults across the United Kingdom.</p>
+        <div class="pullquote">"The YPA fills the gap between attending university and landing your dream role."</div>
+        <p>The YPA does not find you a job. It provides you with the skills, mentorship, industry knowledge, and professional network to find it yourself — with confidence. Each of our eight industry societies is led by young professionals who have already succeeded in their field.</p>
+        <p>The YPA maintains a formal affiliation with the BYU Management Society (Provo) — providing institutional credibility, international reach, and a proven model of professional development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="offer">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="s-label">What We Offer</div>
+      <h2 class="s-title">A structured pathway<br>to <em>professional success</em></h2>
+    </div>
+    <div class="offer-grid fade-up">
+      <div class="offer-item">
+        <div class="offer-num">01</div>
+        <div class="offer-title">Monthly Society Meetings</div>
+        <div class="offer-text">Virtual meetings throughout the academic year featuring guest speakers, industry deep-dives, and practical training — run by those already working in your target field.</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">02</div>
+        <div class="offer-title">Industry Guest Speakers</div>
+        <div class="offer-text">Direct access to practitioners at leading firms — including investment banks, law firms, consultancies, the BBC, Houses of Parliament, and more.</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">03</div>
+        <div class="offer-title">Annual Networking Trip</div>
+        <div class="offer-text">Members visit the offices of firms within their industry, building face-to-face relationships with professionals and gaining exposure unavailable through university alone.</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">04</div>
+        <div class="offer-title">One-on-One Mentorship</div>
+        <div class="offer-text">Society Co-Presidents provide individual mentoring — from CV and application review to interview preparation, networking strategy, and career direction.</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">05</div>
+        <div class="offer-title">Internship &amp; Role Access</div>
+        <div class="offer-text">Members gain early sight of internship and full-time opportunities through our network of professionals and partner organisations across industries.</div>
+      </div>
+      <div class="offer-item">
+        <div class="offer-num">06</div>
+        <div class="offer-title">A Professional Community</div>
+        <div class="offer-text">A lasting network of ambitious peers across eight industries — a cohort who will support one another throughout the entirety of their careers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIETIES -->
+<section class="societies" id="societies">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="s-label">Our Societies</div>
+      <h2 class="s-title-light">Eight industries.<br><em>One association.</em></h2>
+      <p class="s-body-light" style="margin-top:1rem;">Each society is led by Co-Presidents who have entered the industry in recent years and are committed to mentoring the next generation of professionals.</p>
+    </div>
+    <div class="soc-grid fade-up">
+      <div class="soc-card">
+        <div class="soc-name">Finance Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Investment Banking</span>
+          <span class="soc-tag">Corporate Finance</span>
+          <span class="soc-tag">Asset Management</span>
+          <span class="soc-tag">Wealth Management</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">Law Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Corporate Law</span>
+          <span class="soc-tag">Criminal Law</span>
+          <span class="soc-tag">Judiciary Law</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">Accounting Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Audit</span>
+          <span class="soc-tag">Tax</span>
+          <span class="soc-tag">Financial Planning</span>
+          <span class="soc-tag">Advisory</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">Management Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Management Consulting</span>
+          <span class="soc-tag">Operations</span>
+          <span class="soc-tag">Human Resources</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">MMDC Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Marketing</span>
+          <span class="soc-tag">Media</span>
+          <span class="soc-tag">Design</span>
+          <span class="soc-tag">Communications</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">CSDA Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Computer Science</span>
+          <span class="soc-tag">Data Analytics</span>
+          <span class="soc-tag">Project Management</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">Econ &amp; PoliSci Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Economics</span>
+          <span class="soc-tag">Politics</span>
+          <span class="soc-tag">Public Policy</span>
+          <span class="soc-tag">NGOs</span>
+        </div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-name">Engineering Society</div>
+        <div class="soc-tags">
+          <span class="soc-tag">Chemical</span>
+          <span class="soc-tag">Civil</span>
+          <span class="soc-tag">Mechanical</span>
+          <span class="soc-tag">Structural</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="calendar" id="calendar">
+  <div class="section-inner">
+    <div class="two-col">
+      <div class="fade-up">
+        <div class="s-label">The Programme</div>
+        <h2 class="s-title">A full academic year of <em>structured development</em></h2>
+        <div class="gold-line"></div>
+        <p class="s-body">Each society follows a structured annual programme running from September through to the annual networking trip in April or May. Every session is designed to build practical capability and professional confidence.</p>
+      </div>
+      <div class="fade-up" style="padding-top: 0.5rem;">
+        <div class="cal-row"><div class="cal-month">Sep</div><div class="cal-event">Society Introductions &amp; Planning <span>Orientation</span></div></div>
+        <div class="cal-row"><div class="cal-month">Oct</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
+        <div class="cal-row"><div class="cal-month">Nov</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
+        <div class="cal-row"><div class="cal-month">Dec</div><div class="cal-event">Industry Deep-Dive Training <span>Training</span></div></div>
+        <div class="cal-row"><div class="cal-month">Jan</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
+        <div class="cal-row"><div class="cal-month">Feb</div><div class="cal-event">CV, Networking &amp; Interview Training <span>Training</span></div></div>
+        <div class="cal-row"><div class="cal-month">Mar</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
+        <div class="cal-row"><div class="cal-month">Apr / May</div><div class="cal-event">Annual Networking Trip <span>Flagship</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership" id="leadership">
+  <div class="section-inner">
+    <div class="two-col fade-up" style="margin-bottom: 4rem;">
+      <div>
+        <div class="s-label">Leadership</div>
+        <h2 class="s-title">Led by those<br>who have <em>gone before</em></h2>
+      </div>
+      <div style="padding-top: 0.5rem;">
+        <p class="s-body">Each society is led by Co-Presidents who have recently entered the industry — bringing current, practical knowledge and genuine professional networks to every interaction with members.</p>
+      </div>
+    </div>
+    <div class="leader-grid fade-up">
+      <div class="leader-card"><div class="leader-soc">Accounting</div><div class="leader-name">Megan Clayton &amp; Morgan Reeves</div></div>
+      <div class="leader-card"><div class="leader-soc">Finance</div><div class="leader-name">Matthew Hunter</div></div>
+      <div class="leader-card"><div class="leader-soc">Law</div><div class="leader-name">Amy Dugwell &amp; Sandra Wang</div></div>
+      <div class="leader-card"><div class="leader-soc">MMDC</div><div class="leader-name">Lauren Warner</div></div>
+      <div class="leader-card"><div class="leader-soc">Engineering</div><div class="leader-name">Antony Deighton</div></div>
+      <div class="leader-card"><div class="leader-soc">Management</div><div class="leader-name">Ryan Spoors</div></div>
+      <div class="leader-card"><div class="leader-soc">CSDA</div><div class="leader-name">Tiana Bettinson &amp; Dennis Ofasi</div></div>
+      <div class="leader-card"><div class="leader-soc">Econ &amp; PoliSci</div><div class="leader-name">Nicholas Tofpik &amp; Moses Siregar</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="apply-bg"></div>
+  <div class="section-inner apply-inner">
+    <div class="fade-up">
+      <div class="s-label">Apply for Membership</div>
+      <h2 class="s-title-light">We are selective<br>because <em>you deserve the best.</em></h2>
+      <p class="s-body-light" style="margin-top:1rem;">Membership of the YPA is by application. We review each candidate individually and select those who demonstrate genuine ambition and a commitment to their professional development.</p>
+    </div>
+    <div class="two-col fade-up" style="margin-top: 4rem;">
+      <div>
+        <div class="criteria">
+          <div class="criterion">
+            <div class="crit-num">I</div>
+            <div class="crit-text"><strong>Ambition</strong>You have a clear sense of the industry you wish to enter and a genuine commitment to building a career within it.</div>
+          </div>
+          <div class="criterion">
+            <div class="crit-num">II</div>
+            <div class="crit-text"><strong>Commitment</strong>You are prepared to attend monthly meetings, engage with mentors, and invest meaningfully in your own development.</div>
+          </div>
+          <div class="criterion">
+            <div class="crit-num">III</div>
+            <div class="crit-text"><strong>Community</strong>You recognise the value of a professional network and are willing to contribute to the YPA community as well as benefit from it.</div>
+          </div>
+          <div class="criterion">
+            <div class="crit-num">IV</div>
+            <div class="crit-text"><strong>Location</strong>You are currently based in the United Kingdom, or intend to pursue your career here.</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-title">Membership Application</div>
+        <div class="form-sub">Applications are reviewed on a rolling basis. You will be contacted within 7 days.</div>
+        <div id="appForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fName">First Name</label>
+              <input class="form-input" type="text" id="fName" placeholder="James" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lName">Last Name</label>
+              <input class="form-input" type="text" id="lName" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" placeholder="james.smith@university.ac.uk" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="uni">University</label>
+            <input class="form-input" type="text" id="uni" placeholder="University of Edinburgh">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="gradYear">Graduation Year</label>
+              <select class="form-select" id="gradYear">
+                <option value="">Select year</option>
+                <option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="society">Society of Interest</label>
+              <select class="form-select" id="society">
+                <option value="">Select society</option>
+                <option>Finance Society</option>
+                <option>Law Society</option>
+                <option>Accounting Society</option>
+                <option>Management Society</option>
+                <option>MMDC Society</option>
+                <option>CSDA Society</option>
+                <option>Econ &amp; PoliSci Society</option>
+                <option>Engineering Society</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="motivation">Why do you want to join the YPA?</label>
+            <textarea class="form-textarea" id="motivation" placeholder="Tell us about your career ambitions and what you hope to gain from membership..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="source">How did you hear about us?</label>
+            <select class="form-select" id="source">
+              <option value="">Select one</option>
+              <option>Word of mouth</option>
+              <option>Social media</option>
+              <option>University</option>
+              <option>Church / Institute</option>
+              <option>BYU Management Society</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="form-submit" onclick="submitApp()">Submit Application</button>
+          <p class="form-note">Your information is treated with complete confidentiality.</p>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✦</div>
+          <h3>Application Received</h3>
+          <p>Thank you for applying to the YPA.<br>We will review your application and be in touch within 7 days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <img src="YPA_Logo_2025_V3.jpeg" alt="YPA">
+        <span class="footer-logo-text">Young Professionals Association</span>
+      </div>
+      <p class="footer-tagline">Bridging the gap between university and your dream career — across the United Kingdom.</p>
+    </div>
+    <div>
+      <div class="f-col-title">Navigation</div>
+      <ul class="f-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#offer">What We Offer</a></li>
+        <li><a href="#societies">Societies</a></li>
+        <li><a href="#calendar">Programme</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#apply">Apply</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Association</div>
+      <ul class="f-links">
+        <li><a href="#about">About the YPA</a></li>
+        <li><a href="https://marriottschool.byu.edu" target="_blank" rel="noopener">BYU Management Society</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">&copy; 2025 Young Professionals Association UK. All rights reserved.</span>
+    <span class="footer-affil">Founded in affiliation with the BYU Management Society</span>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+function submitApp() {
+  const fn = document.getElementById('fName').value.trim();
+  const ln = document.getElementById('lName').value.trim();
+  const em = document.getElementById('email').value.trim();
+  const soc = document.getElementById('society').value;
+  const mot = document.getElementById('motivation').value.trim();
+  if (!fn || !ln || !em || !soc || !mot) {
+    alert('Please complete all required fields before submitting.');
+    return;
+  }
+  document.getElementById('appForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
