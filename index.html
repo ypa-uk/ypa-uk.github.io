@@ -10,21 +10,13 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --navy: #1a2744;
-  --navy-mid: #243358;
-  --navy-light: #2e4070;
-  --gold: #b8963e;
-  --gold-light: #d4af6a;
-  --cream: #f8f6f1;
-  --cream-dark: #ede9e0;
-  --white: #ffffff;
-  --text-dark: #1a2744;
-  --text-mid: #4a5568;
-  --text-light: #8a95a3;
+  --navy: #1a2744; --navy-mid: #243358; --navy-light: #2e4070;
+  --gold: #b8963e; --gold-light: #d4af6a;
+  --cream: #f8f6f1; --cream-dark: #ede9e0; --white: #ffffff;
+  --text-dark: #1a2744; --text-mid: #4a5568; --text-light: #8a95a3;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Outfit', sans-serif;
-  --max: 1200px;
-  --t: 0.3s ease;
+  --max: 1200px; --t: 0.3s ease;
 }
 html { scroll-behavior: smooth; }
 body { font-family: var(--sans); font-weight: 300; color: var(--text-dark); background: var(--white); line-height: 1.7; overflow-x: hidden; }
@@ -67,7 +59,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba
 .stat-num { font-family: var(--serif); font-size: 2.8rem; font-weight: 300; color: var(--gold-light); line-height: 1; margin-bottom: 6px; }
 .stat-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
 
-/* SHARED SECTION STYLES */
+/* SHARED */
 section { padding: 100px 2rem; }
 .section-inner { max-width: var(--max); margin: 0 auto; }
 .s-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
@@ -88,12 +80,14 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 
 /* OFFER */
 .offer { background: var(--white); }
-.offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); margin-top: 4rem; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); margin-top: 4rem; }
 .offer-item { background: var(--white); padding: 2.5rem 2rem; transition: background var(--t); }
 .offer-item:hover { background: var(--cream); }
 .offer-num { font-family: var(--serif); font-size: 2.5rem; font-weight: 300; color: var(--cream-dark); line-height: 1; margin-bottom: 1rem; }
 .offer-title { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.75rem; }
 .offer-text { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.8; }
+@media (max-width: 900px) { .offer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .offer-grid { grid-template-columns: 1fr; } }
 
 /* LOGO STRIP */
 .logos { background: var(--white); padding: 0 2rem 80px; }
@@ -110,13 +104,38 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
   .logo-grid, .logo-row2 { grid-template-columns: repeat(3, 1fr); }
   .logo-row2 { border-top: 1px solid var(--cream-dark); }
 }
+
+/* SOCIETIES */
 .societies { background: var(--navy); }
-.soc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; }
+.soc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; }
 .soc-card { background: var(--navy); padding: 2rem 1.75rem; transition: background var(--t); }
 .soc-card:hover { background: var(--navy-mid); }
-.soc-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--white); margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
+.soc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
+.soc-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--white); }
+.soc-lead-btn { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(184,150,62,0.35); padding: 5px 10px; border-radius: 2px; background: transparent; cursor: pointer; white-space: nowrap; transition: all var(--t); flex-shrink: 0; }
+.soc-lead-btn:hover { background: rgba(184,150,62,0.1); }
 .soc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
 .soc-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 2px; }
+@media (max-width: 900px) { .soc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .soc-grid { grid-template-columns: 1fr; } }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 2rem; }
+.modal-overlay.open { display: flex; }
+.modal-box { background: var(--white); border-radius: 3px; width: 100%; max-width: 560px; overflow: hidden; }
+.modal-header { background: var(--navy); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+.modal-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--white); }
+.modal-close { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 18px; cursor: pointer; line-height: 1; padding: 4px 8px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; transition: all var(--t); }
+.modal-close:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+.modal-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.leader-card { border: 1px solid var(--cream-dark); border-radius: 3px; padding: 20px; text-align: center; }
+.leader-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--cream-dark); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: var(--navy); overflow: hidden; }
+.leader-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.leader-card-name { font-size: 14px; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
+.leader-card-role { font-size: 12px; color: var(--text-light); margin-bottom: 12px; line-height: 1.5; }
+.leader-li { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); border: 1px solid var(--navy); padding: 5px 14px; border-radius: 2px; text-decoration: none; display: inline-block; transition: all var(--t); }
+.leader-li:hover { background: var(--navy); color: var(--white); }
+@media (max-width: 480px) { .modal-body { grid-template-columns: 1fr; } }
 
 /* CALENDAR */
 .calendar { background: var(--cream); }
@@ -128,11 +147,13 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 
 /* LEADERSHIP */
 .leadership { background: var(--white); }
-.leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); }
-.leader-card { background: var(--white); padding: 2rem 1.5rem; transition: background var(--t); }
-.leader-card:hover { background: var(--cream); }
+.leader-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); margin-top: 4rem; }
+.leader-card-sm { background: var(--white); padding: 2rem 1.5rem; transition: background var(--t); }
+.leader-card-sm:hover { background: var(--cream); }
 .leader-soc { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
 .leader-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--navy); line-height: 1.4; }
+@media (max-width: 900px) { .leader-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .leader-grid { grid-template-columns: 1fr; } }
 
 /* APPLY */
 .apply { background: var(--navy); position: relative; overflow: hidden; }
@@ -148,16 +169,27 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 /* FORM */
 .form-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,62,0.2); border-radius: 3px; padding: 2.5rem; }
 .form-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--white); margin-bottom: 0.5rem; }
-.form-sub { font-size: 12px; letter-spacing: 0.04em; color: rgba(255,255,255,0.4); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.form-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.form-section-title { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 1.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.form-section-title:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
 .form-group { margin-bottom: 1.25rem; }
 .form-label { display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
 .form-input, .form-select, .form-textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 2px; padding: 11px 14px; font-family: var(--sans); font-size: 14px; font-weight: 300; color: var(--white); outline: none; transition: border-color var(--t); -webkit-appearance: none; appearance: none; }
 .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(184,150,62,0.6); }
 .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
 .form-select option { background: var(--navy); color: var(--white); }
-.form-textarea { resize: vertical; min-height: 100px; }
+.form-textarea { resize: vertical; min-height: 90px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.form-submit { width: 100%; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); background: var(--gold); border: 1px solid var(--gold); padding: 15px; border-radius: 2px; cursor: pointer; margin-top: 0.5rem; transition: all var(--t); }
+.form-hidden { display: none; }
+.schedule-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,62,0.2); border-radius: 2px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.schedule-box-title { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.75rem; }
+.schedule-box-item { font-size: 12px; color: rgba(255,255,255,0.6); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; }
+.schedule-box-item:last-child { border-bottom: none; }
+.schedule-box-item span { color: rgba(255,255,255,0.35); font-size: 11px; }
+.form-checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 1rem; }
+.form-checkbox { width: 16px; height: 16px; min-width: 16px; margin-top: 2px; accent-color: var(--gold); cursor: pointer; }
+.form-checkbox-label { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6; cursor: pointer; }
+.form-submit { width: 100%; font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--navy); background: var(--gold); border: 1px solid var(--gold); padding: 15px; border-radius: 2px; cursor: pointer; margin-top: 1rem; transition: all var(--t); }
 .form-submit:hover { background: var(--gold-light); border-color: var(--gold-light); }
 .form-note { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; margin-top: 1rem; }
 .form-success { display: none; text-align: center; padding: 3rem 2rem; }
@@ -179,7 +211,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
 .footer-bottom { max-width: var(--max); margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .footer-copy, .footer-affil { font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 0.04em; }
 
-/* FADE IN */
+/* ANIMATIONS */
 .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 
@@ -230,6 +262,17 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
   <a href="#apply" onclick="toggleMenu()">Apply</a>
 </div>
 
+<!-- LEADERSHIP MODAL -->
+<div class="modal-overlay" id="leaderModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Society Leadership</div>
+      <button class="modal-close" onclick="document.getElementById('leaderModal').classList.remove('open')">&#10005;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-grid-bg"></div>
@@ -243,18 +286,9 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
       <a href="#about" class="btn-ghost">Learn More</a>
     </div>
     <div class="hero-stats">
-      <div>
-        <div class="stat-num">8</div>
-        <div class="stat-label">Industry Societies</div>
-      </div>
-      <div>
-        <div class="stat-num">100+</div>
-        <div class="stat-label">Members UK-Wide</div>
-      </div>
-      <div>
-        <div class="stat-num">40+</div>
-        <div class="stat-label">Guest Speakers</div>
-      </div>
+      <div><div class="stat-num">8</div><div class="stat-label">Industry Societies</div></div>
+      <div><div class="stat-num">100+</div><div class="stat-label">Members UK-Wide</div></div>
+      <div><div class="stat-num">40+</div><div class="stat-label">Guest Speakers</div></div>
     </div>
   </div>
 </section>
@@ -310,7 +344,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
       <div class="offer-item">
         <div class="offer-num">05</div>
         <div class="offer-title">Internship &amp; Role Access</div>
-        <div class="offer-text">Members gain early sight of internship and full-time opportunities through our network of professionals and partner organisations across industries.</div>
+        <div class="offer-text">As our relationships with leading employers deepen, members are envisaged to gain privileged access to internship and graduate opportunities shared directly through the association — curated for the calibre of YPA candidates.</div>
       </div>
       <div class="offer-item">
         <div class="offer-num">06</div>
@@ -324,7 +358,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
 <!-- LOGO STRIP -->
 <section class="logos">
   <div class="section-inner fade-up">
-    <div class="logo-label">Past networking trips</div>
+    <div class="logo-label">Networking Trips: Past Firms Visited</div>
     <div class="logo-grid">
       <div class="logo-cell"><img src="HoganLovells.svg" alt="Hogan Lovells"></div>
       <div class="logo-cell"><img src="Lloyds.svg" alt="Lloyd's of London"></div>
@@ -351,72 +385,75 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
     </div>
     <div class="soc-grid fade-up">
       <div class="soc-card">
-        <div class="soc-name">Finance Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Finance Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Finance Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Investment Banking</span>
-          <span class="soc-tag">Corporate Finance</span>
-          <span class="soc-tag">Asset Management</span>
-          <span class="soc-tag">Wealth Management</span>
+          <span class="soc-tag">Investment Banking</span><span class="soc-tag">Corporate Finance</span><span class="soc-tag">Asset Management</span><span class="soc-tag">Wealth Management</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">Law Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Law Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Law Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Corporate Law</span>
-          <span class="soc-tag">Criminal Law</span>
-          <span class="soc-tag">Judiciary Law</span>
+          <span class="soc-tag">Corporate Law</span><span class="soc-tag">Criminal Law</span><span class="soc-tag">Judiciary Law</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">Accounting Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Accounting Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Accounting Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Audit</span>
-          <span class="soc-tag">Tax</span>
-          <span class="soc-tag">Financial Planning</span>
-          <span class="soc-tag">Advisory</span>
+          <span class="soc-tag">Audit</span><span class="soc-tag">Tax</span><span class="soc-tag">Financial Planning</span><span class="soc-tag">Advisory</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">Management Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Management Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Management Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Management Consulting</span>
-          <span class="soc-tag">Operations</span>
-          <span class="soc-tag">Human Resources</span>
+          <span class="soc-tag">Management Consulting</span><span class="soc-tag">Operations</span><span class="soc-tag">Human Resources</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">MMDC Society</div>
+        <div class="soc-header">
+          <div class="soc-name">MMDC Society</div>
+          <button class="soc-lead-btn" onclick="openModal('MMDC Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Marketing</span>
-          <span class="soc-tag">Media</span>
-          <span class="soc-tag">Design</span>
-          <span class="soc-tag">Communications</span>
+          <span class="soc-tag">Marketing</span><span class="soc-tag">Media</span><span class="soc-tag">Design</span><span class="soc-tag">Communications</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">CSDA Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Technology Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Technology Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Computer Science</span>
-          <span class="soc-tag">Data Analytics</span>
-          <span class="soc-tag">Project Management</span>
+          <span class="soc-tag">AI &amp; Machine Learning</span><span class="soc-tag">Product Management</span><span class="soc-tag">Data Science</span><span class="soc-tag">Cybersecurity</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">Econ &amp; PoliSci Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Econ &amp; PoliSci Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Econ & PoliSci Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Economics</span>
-          <span class="soc-tag">Politics</span>
-          <span class="soc-tag">Public Policy</span>
-          <span class="soc-tag">NGOs</span>
+          <span class="soc-tag">Economics</span><span class="soc-tag">Politics</span><span class="soc-tag">Public Policy</span><span class="soc-tag">NGOs</span>
         </div>
       </div>
       <div class="soc-card">
-        <div class="soc-name">Engineering Society</div>
+        <div class="soc-header">
+          <div class="soc-name">Engineering Society</div>
+          <button class="soc-lead-btn" onclick="openModal('Engineering Society')">Leadership</button>
+        </div>
         <div class="soc-tags">
-          <span class="soc-tag">Chemical</span>
-          <span class="soc-tag">Civil</span>
-          <span class="soc-tag">Mechanical</span>
-          <span class="soc-tag">Structural</span>
+          <span class="soc-tag">Chemical</span><span class="soc-tag">Civil</span><span class="soc-tag">Mechanical</span><span class="soc-tag">Structural</span>
         </div>
       </div>
     </div>
@@ -433,7 +470,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
         <div class="gold-line"></div>
         <p class="s-body">Each society follows a structured annual programme running from September through to the annual networking trip in April or May. Every session is designed to build practical capability and professional confidence.</p>
       </div>
-      <div class="fade-up" style="padding-top: 0.5rem;">
+      <div class="fade-up" style="padding-top:0.5rem;">
         <div class="cal-row"><div class="cal-month">Sep</div><div class="cal-event">Society Introductions &amp; Planning <span>Orientation</span></div></div>
         <div class="cal-row"><div class="cal-month">Oct</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
         <div class="cal-row"><div class="cal-month">Nov</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
@@ -441,7 +478,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
         <div class="cal-row"><div class="cal-month">Jan</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
         <div class="cal-row"><div class="cal-month">Feb</div><div class="cal-event">CV, Networking &amp; Interview Training <span>Training</span></div></div>
         <div class="cal-row"><div class="cal-month">Mar</div><div class="cal-event">Industry Guest Speaker <span>Speaker Series</span></div></div>
-        <div class="cal-row"><div class="cal-month">Apr / May</div><div class="cal-event">Annual Networking Trip <span>Flagship</span></div></div>
+        <div class="cal-row"><div class="cal-month">Apr/May</div><div class="cal-event">Annual Networking Trip <span>Flagship</span></div></div>
       </div>
     </div>
   </div>
@@ -450,24 +487,24 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
 <!-- LEADERSHIP -->
 <section class="leadership" id="leadership">
   <div class="section-inner">
-    <div class="two-col fade-up" style="margin-bottom: 4rem;">
+    <div class="two-col fade-up" style="margin-bottom:4rem;">
       <div>
         <div class="s-label">Leadership</div>
         <h2 class="s-title">Led by those<br>who have <em>gone before</em></h2>
       </div>
-      <div style="padding-top: 0.5rem;">
+      <div style="padding-top:0.5rem;">
         <p class="s-body">Each society is led by Co-Presidents who have recently entered the industry — bringing current, practical knowledge and genuine professional networks to every interaction with members.</p>
       </div>
     </div>
     <div class="leader-grid fade-up">
-      <div class="leader-card"><div class="leader-soc">Accounting</div><div class="leader-name">Megan Clayton &amp; Morgan Reeves</div></div>
-      <div class="leader-card"><div class="leader-soc">Finance</div><div class="leader-name">Matthew Hunter</div></div>
-      <div class="leader-card"><div class="leader-soc">Law</div><div class="leader-name">Amy Dugwell &amp; Sandra Wang</div></div>
-      <div class="leader-card"><div class="leader-soc">MMDC</div><div class="leader-name">Lauren Warner</div></div>
-      <div class="leader-card"><div class="leader-soc">Engineering</div><div class="leader-name">Antony Deighton</div></div>
-      <div class="leader-card"><div class="leader-soc">Management</div><div class="leader-name">Ryan Spoors</div></div>
-      <div class="leader-card"><div class="leader-soc">CSDA</div><div class="leader-name">Tiana Bettinson &amp; Dennis Ofasi</div></div>
-      <div class="leader-card"><div class="leader-soc">Econ &amp; PoliSci</div><div class="leader-name">Nicholas Tofpik &amp; Moses Siregar</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Accounting</div><div class="leader-name">Megan Clayton &amp; Morgan Reeves</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Finance</div><div class="leader-name">Matthew Hunter</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Law</div><div class="leader-name">Amy Dugwell &amp; Sandra Wang</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">MMDC</div><div class="leader-name">Lauren Warner</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Engineering</div><div class="leader-name">Antony Deighton</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Management</div><div class="leader-name">Ryan Spoors</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Technology</div><div class="leader-name">Tiana Bettinson &amp; Dennis Ofasi</div></div>
+      <div class="leader-card-sm"><div class="leader-soc">Econ &amp; PoliSci</div><div class="leader-name">Nicholas Tofpik &amp; Moses Siregar</div></div>
     </div>
   </div>
 </section>
@@ -479,9 +516,9 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
     <div class="fade-up">
       <div class="s-label">Apply for Membership</div>
       <h2 class="s-title-light">We are selective<br>because <em>you deserve the best.</em></h2>
-      <p class="s-body-light" style="margin-top:1rem;">Membership of the YPA is by application. We review each candidate individually and select those who demonstrate genuine ambition and a commitment to their professional development.</p>
+      <p class="s-body-light" style="margin-top:1rem;">Membership of the YPA is by application and carries no fee. We review each candidate individually and select those who demonstrate genuine ambition and a commitment to their professional development.</p>
     </div>
-    <div class="two-col fade-up" style="margin-top: 4rem;">
+    <div class="two-col fade-up" style="margin-top:4rem;">
       <div>
         <div class="criteria">
           <div class="criterion">
@@ -490,7 +527,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
           </div>
           <div class="criterion">
             <div class="crit-num">II</div>
-            <div class="crit-text"><strong>Commitment</strong>You are prepared to attend monthly meetings, engage with mentors, and invest meaningfully in your own development.</div>
+            <div class="crit-text"><strong>Commitment</strong>Membership carries real expectations. Each society meets on the same evening every month — if that evening does not work for you, the YPA is not the right fit at this time. Members are expected to attend every session, engage proactively with their Co-Presidents, and respond promptly to communications. Attendance is a prerequisite for the annual networking trip.</div>
           </div>
           <div class="criterion">
             <div class="crit-num">III</div>
@@ -498,7 +535,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
           </div>
           <div class="criterion">
             <div class="crit-num">IV</div>
-            <div class="crit-text"><strong>Location</strong>You are currently based in the United Kingdom, or intend to pursue your career here.</div>
+            <div class="crit-text"><strong>Location</strong>You are based in the United Kingdom.</div>
           </div>
         </div>
       </div>
@@ -506,6 +543,8 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
         <div class="form-title">Membership Application</div>
         <div class="form-sub">Applications are reviewed on a rolling basis. You will be contacted within 7 days.</div>
         <div id="appForm">
+
+          <div class="form-section-title">Personal Details</div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label" for="fName">First Name</label>
@@ -521,35 +560,97 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
             <input class="form-input" type="email" id="email" placeholder="james.smith@university.ac.uk" required>
           </div>
           <div class="form-group">
-            <label class="form-label" for="uni">University</label>
+            <label class="form-label" for="whatsapp">WhatsApp Number</label>
+            <input class="form-input" type="tel" id="whatsapp" placeholder="+44 7700 900000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="city">City</label>
+            <input class="form-input" type="text" id="city" placeholder="London">
+          </div>
+
+          <div class="form-section-title">Academic &amp; Professional Background</div>
+          <div class="form-group">
+            <label class="form-label" for="status">Current Status</label>
+            <select class="form-select" id="status" onchange="toggleProfessional()">
+              <option value="">Select one</option>
+              <option value="student">Current Student</option>
+              <option value="graduate">Recent Graduate</option>
+              <option value="professional">Working Professional</option>
+            </select>
+          </div>
+          <div class="form-group form-hidden" id="professionalGroup">
+            <label class="form-label" for="professionalNote">Please tell us about your situation</label>
+            <textarea class="form-textarea" id="professionalNote" placeholder="The YPA is designed to help members secure their first role in their chosen career. Please tell us about your situation and why you feel the YPA is right for you at this stage."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="uni">University / Institution</label>
             <input class="form-input" type="text" id="uni" placeholder="University of Edinburgh">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fieldOfStudy">Field of Study</label>
+            <input class="form-input" type="text" id="fieldOfStudy" placeholder="Economics">
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label" for="gradYear">Graduation Year</label>
-              <select class="form-select" id="gradYear">
-                <option value="">Select year</option>
-                <option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>Other</option>
+              <label class="form-label" for="studyYear">Year of Study</label>
+              <select class="form-select" id="studyYear">
+                <option value="">Select one</option>
+                <option>Year 1</option><option>Year 2</option><option>Year 3</option>
+                <option>Masters</option><option>PhD</option><option>N/A</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="society">Society of Interest</label>
-              <select class="form-select" id="society">
-                <option value="">Select society</option>
-                <option>Finance Society</option>
-                <option>Law Society</option>
-                <option>Accounting Society</option>
-                <option>Management Society</option>
-                <option>MMDC Society</option>
-                <option>CSDA Society</option>
-                <option>Econ &amp; PoliSci Society</option>
-                <option>Engineering Society</option>
+              <label class="form-label" for="gradYear">Expected / Actual Graduation Year</label>
+              <select class="form-select" id="gradYear">
+                <option value="">Select year</option>
+                <option>2024</option><option>2025</option><option>2026</option>
+                <option>2027</option><option>2028</option><option>2029</option>
               </select>
             </div>
           </div>
           <div class="form-group">
+            <label class="form-label" for="institute">Institute Attended</label>
+            <input class="form-input" type="text" id="institute" placeholder="Institute name, or N/A">
+          </div>
+
+          <div class="form-section-title">Society &amp; Schedule</div>
+          <div class="form-group">
+            <label class="form-label" for="society">Society of Interest</label>
+            <select class="form-select" id="society" onchange="showSchedule()" required>
+              <option value="">Select society</option>
+              <option value="Finance Society">Finance Society</option>
+              <option value="Law Society">Law Society</option>
+              <option value="Accounting Society">Accounting Society</option>
+              <option value="Management Society">Management Society</option>
+              <option value="MMDC Society">MMDC Society</option>
+              <option value="Technology Society">Technology Society</option>
+              <option value="Econ &amp; PoliSci Society">Econ &amp; PoliSci Society</option>
+              <option value="Engineering Society">Engineering Society</option>
+            </select>
+          </div>
+          <div class="form-hidden" id="scheduleBox">
+            <div class="schedule-box">
+              <div class="schedule-box-title" id="scheduleTitle">Society Meeting Schedule</div>
+              <div class="schedule-box-item">September <span>Introductions &amp; Planning</span></div>
+              <div class="schedule-box-item">October <span>Guest Speaker</span></div>
+              <div class="schedule-box-item">November <span>Guest Speaker</span></div>
+              <div class="schedule-box-item">December <span>Industry Training</span></div>
+              <div class="schedule-box-item">January <span>Guest Speaker</span></div>
+              <div class="schedule-box-item">February <span>CV &amp; Networking Training</span></div>
+              <div class="schedule-box-item">March <span>Guest Speaker</span></div>
+              <div class="schedule-box-item">April / May <span>Annual Networking Trip</span></div>
+              <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.4);">Meeting night to be confirmed upon acceptance.</div>
+            </div>
+            <div class="form-checkbox-group">
+              <input type="checkbox" class="form-checkbox" id="scheduleCommit">
+              <label class="form-checkbox-label" for="scheduleCommit">I have read the schedule above and commit to attending each session</label>
+            </div>
+          </div>
+
+          <div class="form-section-title">About You</div>
+          <div class="form-group">
             <label class="form-label" for="motivation">Why do you want to join the YPA?</label>
-            <textarea class="form-textarea" id="motivation" placeholder="Tell us about your career ambitions and what you hope to gain from membership..."></textarea>
+            <textarea class="form-textarea" id="motivation" placeholder="Tell us about your career ambitions and what you hope to gain from membership..." required></textarea>
           </div>
           <div class="form-group">
             <label class="form-label" for="source">How did you hear about us?</label>
@@ -563,6 +664,13 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
               <option>Other</option>
             </select>
           </div>
+
+          <div class="form-section-title">Commitment</div>
+          <div class="form-checkbox-group">
+            <input type="checkbox" class="form-checkbox" id="commitAttend">
+            <label class="form-checkbox-label" for="commitAttend">I commit to attending every society meeting and understand that attendance is a prerequisite for the annual networking trip</label>
+          </div>
+
           <button class="form-submit" onclick="submitApp()">Submit Application</button>
           <p class="form-note">Your information is treated with complete confidentiality.</p>
         </div>
@@ -612,14 +720,62 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
 </footer>
 
 <script>
-function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
+const leaders = {
+  'Finance Society': [{ initials: 'MH', name: 'Matthew Hunter', role: 'Co-President, Finance Society' }],
+  'Law Society': [{ initials: 'AD', name: 'Amy Dugwell', role: 'Co-President, Law Society' }, { initials: 'SW', name: 'Sandra Wang', role: 'Co-President, Law Society' }],
+  'Accounting Society': [{ initials: 'MC', name: 'Megan Clayton', role: 'Co-President, Accounting Society' }, { initials: 'MR', name: 'Morgan Reeves', role: 'Co-President, Accounting Society' }],
+  'Management Society': [{ initials: 'RS', name: 'Ryan Spoors', role: 'Co-President, Management Society' }],
+  'MMDC Society': [{ initials: 'LW', name: 'Lauren Warner', role: 'Co-President, MMDC Society' }],
+  'Technology Society': [{ initials: 'TB', name: 'Tiana Bettinson', role: 'Co-President, Technology Society' }, { initials: 'DO', name: 'Dennis Ofasi', role: 'Co-President, Technology Society' }],
+  'Econ & PoliSci Society': [{ initials: 'NT', name: 'Nicholas Tofpik', role: 'Co-President, Econ & PoliSci Society' }, { initials: 'MS', name: 'Moses Siregar', role: 'Co-President, Econ & PoliSci Society' }],
+  'Engineering Society': [{ initials: 'AD', name: 'Antony Deighton', role: 'Co-President, Engineering Society' }]
+};
+
+function openModal(society) {
+  document.getElementById('modalTitle').textContent = society + ' — Leadership';
+  const body = document.getElementById('modalBody');
+  const people = leaders[society] || [];
+  body.innerHTML = people.map(p => `
+    <div style="border:1px solid #ede9e0;border-radius:3px;padding:20px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:#e8ecf4;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.2rem;color:#1a2744;">${p.initials}</div>
+      <div style="font-size:14px;font-weight:500;color:#1a2744;margin-bottom:4px;">${p.name}</div>
+      <div style="font-size:12px;color:#8a95a3;margin-bottom:12px;line-height:1.5;">${p.role}</div>
+      <a href="#" style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#1a2744;border:1px solid #1a2744;padding:5px 14px;border-radius:2px;text-decoration:none;">LinkedIn</a>
+    </div>
+  `).join('');
+  document.getElementById('leaderModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
 }
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.08 });
-document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+function closeModal(e) {
+  if (e.target === document.getElementById('leaderModal')) {
+    document.getElementById('leaderModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+document.querySelector('.modal-close').addEventListener('click', () => {
+  document.getElementById('leaderModal').classList.remove('open');
+  document.body.style.overflow = '';
+});
+
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+function toggleProfessional() {
+  const val = document.getElementById('status').value;
+  document.getElementById('professionalGroup').classList.toggle('form-hidden', val !== 'professional');
+}
+
+function showSchedule() {
+  const soc = document.getElementById('society').value;
+  const box = document.getElementById('scheduleBox');
+  if (soc) {
+    box.classList.remove('form-hidden');
+    document.getElementById('scheduleTitle').textContent = soc + ' — Meeting Schedule';
+  } else {
+    box.classList.add('form-hidden');
+  }
+}
 
 function submitApp() {
   const fn = document.getElementById('fName').value.trim();
@@ -627,13 +783,19 @@ function submitApp() {
   const em = document.getElementById('email').value.trim();
   const soc = document.getElementById('society').value;
   const mot = document.getElementById('motivation').value.trim();
-  if (!fn || !ln || !em || !soc || !mot) {
-    alert('Please complete all required fields before submitting.');
-    return;
-  }
+  const commit = document.getElementById('commitAttend').checked;
+  const scheduleCommit = document.getElementById('scheduleBox').classList.contains('form-hidden') ? true : document.getElementById('scheduleCommit').checked;
+  if (!fn || !ln || !em || !soc || !mot) { alert('Please complete all required fields before submitting.'); return; }
+  if (!commit) { alert('Please confirm your commitment to attending society meetings.'); return; }
+  if (!scheduleCommit) { alert('Please confirm you have read and commit to the meeting schedule.'); return; }
   document.getElementById('appForm').style.display = 'none';
   document.getElementById('formSuccess').style.display = 'block';
 }
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
