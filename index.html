@@ -95,7 +95,21 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 .offer-title { font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.75rem; }
 .offer-text { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.8; }
 
-/* SOCIETIES */
+/* LOGO STRIP */
+.logos { background: var(--white); padding: 0 2rem 80px; }
+.logos .section-inner { border-top: 1px solid var(--cream-dark); padding-top: 3rem; }
+.logo-label { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+.logo-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+.logo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); }
+.logo-cell { background: var(--white); padding: 1.5rem 1.25rem; display: flex; align-items: center; justify-content: center; min-height: 80px; transition: background var(--t); }
+.logo-cell:hover { background: var(--cream); }
+.logo-cell img { max-width: 100%; max-height: 36px; width: auto; filter: grayscale(100%) opacity(0.5); transition: filter var(--t); object-fit: contain; }
+.logo-cell:hover img { filter: grayscale(100%) opacity(0.75); }
+.logo-row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); border-top: none; }
+@media (max-width: 640px) {
+  .logo-grid, .logo-row2 { grid-template-columns: repeat(3, 1fr); }
+  .logo-row2 { border-top: 1px solid var(--cream-dark); }
+}
 .societies { background: var(--navy); }
 .soc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; }
 .soc-card { background: var(--navy); padding: 2rem 1.75rem; transition: background var(--t); }
@@ -238,8 +252,8 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
         <div class="stat-label">Members UK-Wide</div>
       </div>
       <div>
-        <div class="stat-num">2025</div>
-        <div class="stat-label">Networking Trip</div>
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Guest Speakers</div>
       </div>
     </div>
   </div>
@@ -281,7 +295,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
       <div class="offer-item">
         <div class="offer-num">02</div>
         <div class="offer-title">Industry Guest Speakers</div>
-        <div class="offer-text">Direct access to practitioners at leading firms — including investment banks, law firms, consultancies, the BBC, Houses of Parliament, and more.</div>
+        <div class="offer-text">Direct access to practitioners across investment banking, law, consulting, technology, media, engineering, and public policy — through guest speaker sessions with professionals at the top of their field.</div>
       </div>
       <div class="offer-item">
         <div class="offer-num">03</div>
@@ -303,6 +317,26 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
         <div class="offer-title">A Professional Community</div>
         <div class="offer-text">A lasting network of ambitious peers across eight industries — a cohort who will support one another throughout the entirety of their careers.</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<section class="logos">
+  <div class="section-inner fade-up">
+    <div class="logo-label">Past networking trips</div>
+    <div class="logo-grid">
+      <div class="logo-cell"><img src="HoganLovells.svg" alt="Hogan Lovells"></div>
+      <div class="logo-cell"><img src="Lloyds.svg" alt="Lloyd's of London"></div>
+      <div class="logo-cell"><img src="Visa.svg" alt="Visa"></div>
+      <div class="logo-cell"><img src="Salesforce.svg" alt="Salesforce"></div>
+      <div class="logo-cell"><img src="BBC.svg" alt="BBC"></div>
+    </div>
+    <div class="logo-row2">
+      <div class="logo-cell"><img src="Baringa.svg" alt="Baringa"></div>
+      <div class="logo-cell"><img src="Parliament.svg" alt="Houses of Parliament"></div>
+      <div class="logo-cell"><img src="AirEuropa.svg" alt="Air Europa"></div>
+      <div class="logo-cell"><img src="Fresha.svg" alt="Fresha"></div>
     </div>
   </div>
 </section>
