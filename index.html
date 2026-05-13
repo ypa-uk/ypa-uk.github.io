@@ -99,25 +99,27 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 .logo-cell:hover { background: var(--cream); }
 .logo-cell img { max-width: 100%; max-height: 36px; width: auto; filter: grayscale(100%) opacity(0.5); transition: filter var(--t); object-fit: contain; }
 .logo-cell:hover img { filter: grayscale(100%) opacity(0.75); }
-.logo-row2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); border-top: none; }
-@media (max-width: 640px) {
-  .logo-grid, .logo-row2 { grid-template-columns: repeat(3, 1fr); }
-  .logo-row2 { border-top: 1px solid var(--cream-dark); }
-}
+@media (max-width: 640px) { .logo-grid { grid-template-columns: repeat(3, 1fr); } }
 
 /* SOCIETIES */
 .societies { background: var(--navy); }
 .soc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; }
 .soc-card { background: var(--navy); padding: 2rem 1.75rem; transition: background var(--t); }
 .soc-card:hover { background: var(--navy-mid); }
-.soc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
-.soc-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--white); }
-.soc-lead-btn { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(184,150,62,0.35); padding: 5px 10px; border-radius: 2px; background: transparent; cursor: pointer; white-space: nowrap; transition: all var(--t); flex-shrink: 0; }
+.soc-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; color: var(--white); margin-bottom: 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
+.soc-lead-btn { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(184,150,62,0.35); padding: 5px 10px; border-radius: 2px; background: transparent; cursor: pointer; transition: all var(--t); display: inline-block; margin-bottom: 0.75rem; }
 .soc-lead-btn:hover { background: rgba(184,150,62,0.1); }
-.soc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+.soc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .soc-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 2px; }
 @media (max-width: 900px) { .soc-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .soc-grid { grid-template-columns: 1fr; } }
+
+/* on mobile keep button inline with name */
+@media (max-width: 640px) {
+  .soc-name { display: inline; border-bottom: none; padding-bottom: 0; margin-bottom: 0; margin-right: 10px; }
+  .soc-lead-btn { display: inline-block; margin-bottom: 0; vertical-align: middle; }
+  .soc-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(184,150,62,0.25); }
+}
 
 /* MODAL */
 .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 2rem; }
@@ -125,16 +127,9 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 .modal-box { background: var(--white); border-radius: 3px; width: 100%; max-width: 560px; overflow: hidden; }
 .modal-header { background: var(--navy); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
 .modal-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--white); }
-.modal-close { background: none; border: none; color: rgba(255,255,255,0.6); font-size: 18px; cursor: pointer; line-height: 1; padding: 4px 8px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; transition: all var(--t); }
-.modal-close:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+.modal-close { background: none; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.7); font-size: 14px; cursor: pointer; padding: 4px 10px; border-radius: 2px; display: flex; align-items: center; justify-content: center; transition: all var(--t); line-height: 1; }
+.modal-close:hover { color: var(--white); border-color: rgba(255,255,255,0.6); }
 .modal-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.leader-card { border: 1px solid var(--cream-dark); border-radius: 3px; padding: 20px; text-align: center; }
-.leader-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--cream-dark); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.2rem; font-weight: 400; color: var(--navy); overflow: hidden; }
-.leader-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.leader-card-name { font-size: 14px; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
-.leader-card-role { font-size: 12px; color: var(--text-light); margin-bottom: 12px; line-height: 1.5; }
-.leader-li { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); border: 1px solid var(--navy); padding: 5px 14px; border-radius: 2px; text-decoration: none; display: inline-block; transition: all var(--t); }
-.leader-li:hover { background: var(--navy); color: var(--white); }
 @media (max-width: 480px) { .modal-body { grid-template-columns: 1fr; } }
 
 /* CALENDAR */
@@ -145,26 +140,13 @@ h2.s-title-light em { font-style: italic; color: var(--gold-light); }
 .cal-event { font-size: 14px; font-weight: 300; color: var(--text-dark); padding: 1.25rem 0 1.25rem 2rem; }
 .cal-event span { font-size: 11px; color: var(--text-light); letter-spacing: 0.1em; text-transform: uppercase; margin-left: 8px; }
 
-/* LEADERSHIP */
-.leadership { background: var(--white); }
-.leader-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--cream-dark); border: 1px solid var(--cream-dark); margin-top: 4rem; }
-.leader-card-sm { background: var(--white); padding: 2rem 1.5rem; transition: background var(--t); }
-.leader-card-sm:hover { background: var(--cream); }
-.leader-soc { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
-.leader-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--navy); line-height: 1.4; }
-@media (max-width: 900px) { .leader-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 480px) { .leader-grid { grid-template-columns: 1fr; } }
-
 /* APPLY */
 .apply { background: var(--navy); position: relative; overflow: hidden; }
 .apply-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(184,150,62,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(184,150,62,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
 .apply-inner { position: relative; z-index: 1; }
-.criteria { margin-top: 2.5rem; }
-.criterion { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.criterion:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-.crit-num { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--gold); min-width: 28px; line-height: 1.3; }
-.crit-text { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.8; }
-.crit-text strong { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 4px; }
+.apply-prose { font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.9; margin-top: 2rem; }
+.apply-prose p { margin-bottom: 1rem; }
+.apply-prose p:last-child { margin-bottom: 0; }
 
 /* FORM */
 .form-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,62,0.2); border-radius: 3px; padding: 2.5rem; }
@@ -245,7 +227,6 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
       <li><a href="#about">About</a></li>
       <li><a href="#societies">Societies</a></li>
       <li><a href="#calendar">Programme</a></li>
-      <li><a href="#leadership">Leadership</a></li>
       <li><a href="#apply" class="nav-cta">Apply</a></li>
     </ul>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
@@ -258,16 +239,15 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
   <a href="#about" onclick="toggleMenu()">About</a>
   <a href="#societies" onclick="toggleMenu()">Societies</a>
   <a href="#calendar" onclick="toggleMenu()">Programme</a>
-  <a href="#leadership" onclick="toggleMenu()">Leadership</a>
   <a href="#apply" onclick="toggleMenu()">Apply</a>
 </div>
 
-<!-- LEADERSHIP MODAL -->
+<!-- MODAL -->
 <div class="modal-overlay" id="leaderModal" onclick="closeModal(event)">
   <div class="modal-box">
     <div class="modal-header">
       <div class="modal-title" id="modalTitle">Society Leadership</div>
-      <button class="modal-close" onclick="document.getElementById('leaderModal').classList.remove('open')">&#10005;</button>
+      <button class="modal-close" onclick="document.getElementById('leaderModal').classList.remove('open');document.body.style.overflow=''">&#10005;</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
@@ -365,12 +345,11 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
       <div class="logo-cell"><img src="Visa.svg" alt="Visa"></div>
       <div class="logo-cell"><img src="Salesforce.svg" alt="Salesforce"></div>
       <div class="logo-cell"><img src="BBC.svg" alt="BBC"></div>
-    </div>
-    <div class="logo-row2">
       <div class="logo-cell"><img src="Baringa.svg" alt="Baringa"></div>
       <div class="logo-cell"><img src="Parliament.svg" alt="Houses of Parliament"></div>
       <div class="logo-cell"><img src="AirEuropa.svg" alt="Air Europa"></div>
       <div class="logo-cell"><img src="Fresha.svg" alt="Fresha"></div>
+      <div class="logo-cell" style="background:var(--cream);"></div>
     </div>
   </div>
 </section>
@@ -385,76 +364,36 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
     </div>
     <div class="soc-grid fade-up">
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Finance Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Finance Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Investment Banking</span><span class="soc-tag">Corporate Finance</span><span class="soc-tag">Asset Management</span><span class="soc-tag">Wealth Management</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Finance Society</div><button class="soc-lead-btn" onclick="openModal('Finance Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Investment Banking</span><span class="soc-tag">Corporate Finance</span><span class="soc-tag">Asset Management</span><span class="soc-tag">Wealth Management</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Law Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Law Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Corporate Law</span><span class="soc-tag">Criminal Law</span><span class="soc-tag">Judiciary Law</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Law Society</div><button class="soc-lead-btn" onclick="openModal('Law Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Corporate Law</span><span class="soc-tag">Criminal Law</span><span class="soc-tag">Judiciary Law</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Accounting Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Accounting Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Audit</span><span class="soc-tag">Tax</span><span class="soc-tag">Financial Planning</span><span class="soc-tag">Advisory</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Accounting Society</div><button class="soc-lead-btn" onclick="openModal('Accounting Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Audit</span><span class="soc-tag">Tax</span><span class="soc-tag">Financial Planning</span><span class="soc-tag">Advisory</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Management Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Management Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Management Consulting</span><span class="soc-tag">Operations</span><span class="soc-tag">Human Resources</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Management Society</div><button class="soc-lead-btn" onclick="openModal('Management Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Management Consulting</span><span class="soc-tag">Operations</span><span class="soc-tag">Human Resources</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">MMDC Society</div>
-          <button class="soc-lead-btn" onclick="openModal('MMDC Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Marketing</span><span class="soc-tag">Media</span><span class="soc-tag">Design</span><span class="soc-tag">Communications</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">MMDC Society</div><button class="soc-lead-btn" onclick="openModal('MMDC Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Marketing</span><span class="soc-tag">Media</span><span class="soc-tag">Design</span><span class="soc-tag">Communications</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Technology Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Technology Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">AI &amp; Machine Learning</span><span class="soc-tag">Product Management</span><span class="soc-tag">Data Science</span><span class="soc-tag">Cybersecurity</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Technology Society</div><button class="soc-lead-btn" onclick="openModal('Technology Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">AI &amp; Machine Learning</span><span class="soc-tag">Product Management</span><span class="soc-tag">Data Science</span><span class="soc-tag">Cybersecurity</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Econ &amp; PoliSci Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Econ & PoliSci Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Economics</span><span class="soc-tag">Politics</span><span class="soc-tag">Public Policy</span><span class="soc-tag">NGOs</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Econ &amp; PoliSci Society</div><button class="soc-lead-btn" onclick="openModal('Econ & PoliSci Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Economics</span><span class="soc-tag">Politics</span><span class="soc-tag">Public Policy</span><span class="soc-tag">NGOs</span></div>
       </div>
       <div class="soc-card">
-        <div class="soc-header">
-          <div class="soc-name">Engineering Society</div>
-          <button class="soc-lead-btn" onclick="openModal('Engineering Society')">Leadership</button>
-        </div>
-        <div class="soc-tags">
-          <span class="soc-tag">Chemical</span><span class="soc-tag">Civil</span><span class="soc-tag">Mechanical</span><span class="soc-tag">Structural</span>
-        </div>
+        <div class="soc-name-row"><div class="soc-name">Engineering Society</div><button class="soc-lead-btn" onclick="openModal('Engineering Society')">Leadership</button></div>
+        <div class="soc-tags"><span class="soc-tag">Chemical</span><span class="soc-tag">Civil</span><span class="soc-tag">Mechanical</span><span class="soc-tag">Structural</span></div>
       </div>
     </div>
   </div>
@@ -484,31 +423,6 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
   </div>
 </section>
 
-<!-- LEADERSHIP -->
-<section class="leadership" id="leadership">
-  <div class="section-inner">
-    <div class="two-col fade-up" style="margin-bottom:4rem;">
-      <div>
-        <div class="s-label">Leadership</div>
-        <h2 class="s-title">Led by those<br>who have <em>gone before</em></h2>
-      </div>
-      <div style="padding-top:0.5rem;">
-        <p class="s-body">Each society is led by Co-Presidents who have recently entered the industry — bringing current, practical knowledge and genuine professional networks to every interaction with members.</p>
-      </div>
-    </div>
-    <div class="leader-grid fade-up">
-      <div class="leader-card-sm"><div class="leader-soc">Accounting</div><div class="leader-name">Megan Clayton &amp; Morgan Reeves</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">Finance</div><div class="leader-name">Matthew Hunter</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">Law</div><div class="leader-name">Amy Dugwell &amp; Sandra Wang</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">MMDC</div><div class="leader-name">Lauren Warner</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">Engineering</div><div class="leader-name">Antony Deighton</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">Management</div><div class="leader-name">Ryan Spoors</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">Technology</div><div class="leader-name">Tiana Bettinson &amp; Dennis Ofasi</div></div>
-      <div class="leader-card-sm"><div class="leader-soc">Econ &amp; PoliSci</div><div class="leader-name">Nicholas Tofpik &amp; Moses Siregar</div></div>
-    </div>
-  </div>
-</section>
-
 <!-- APPLY -->
 <section class="apply" id="apply">
   <div class="apply-bg"></div>
@@ -520,30 +434,16 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
     </div>
     <div class="two-col fade-up" style="margin-top:4rem;">
       <div>
-        <div class="criteria">
-          <div class="criterion">
-            <div class="crit-num">I</div>
-            <div class="crit-text"><strong>Ambition</strong>You have a clear sense of the industry you wish to enter and a genuine commitment to building a career within it.</div>
-          </div>
-          <div class="criterion">
-            <div class="crit-num">II</div>
-            <div class="crit-text"><strong>Commitment</strong>Membership carries real expectations. Each society meets on the same evening every month — if that evening does not work for you, the YPA is not the right fit at this time. Members are expected to attend every session, engage proactively with their Co-Presidents, and respond promptly to communications. Attendance is a prerequisite for the annual networking trip.</div>
-          </div>
-          <div class="criterion">
-            <div class="crit-num">III</div>
-            <div class="crit-text"><strong>Community</strong>You recognise the value of a professional network and are willing to contribute to the YPA community as well as benefit from it.</div>
-          </div>
-          <div class="criterion">
-            <div class="crit-num">IV</div>
-            <div class="crit-text"><strong>Location</strong>You are based in the United Kingdom.</div>
-          </div>
+        <div class="apply-prose">
+          <p>Membership is open to those based in the United Kingdom who are committed to attending every society meeting.</p>
+          <p>Each society meets on the same evening every month — if that evening does not work for you, the YPA is not the right fit at this time. Attendance at society meetings is a prerequisite for the annual networking trip.</p>
+          <p>There is no fee.</p>
         </div>
       </div>
       <div class="form-card">
         <div class="form-title">Membership Application</div>
         <div class="form-sub">Applications are reviewed on a rolling basis. You will be contacted within 7 days.</div>
         <div id="appForm">
-
           <div class="form-section-title">Personal Details</div>
           <div class="form-row">
             <div class="form-group">
@@ -639,7 +539,7 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
               <div class="schedule-box-item">February <span>CV &amp; Networking Training</span></div>
               <div class="schedule-box-item">March <span>Guest Speaker</span></div>
               <div class="schedule-box-item">April / May <span>Annual Networking Trip</span></div>
-              <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.4);">Meeting night to be confirmed upon acceptance.</div>
+              <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.4);">Meeting night confirmed upon acceptance.</div>
             </div>
             <div class="form-checkbox-group">
               <input type="checkbox" class="form-checkbox" id="scheduleCommit">
@@ -701,7 +601,6 @@ footer { background: #111827; padding: 4rem 2rem 2rem; border-top: 1px solid rgb
         <li><a href="#offer">What We Offer</a></li>
         <li><a href="#societies">Societies</a></li>
         <li><a href="#calendar">Programme</a></li>
-        <li><a href="#leadership">Leadership</a></li>
         <li><a href="#apply">Apply</a></li>
       </ul>
     </div>
@@ -753,11 +652,6 @@ function closeModal(e) {
     document.body.style.overflow = '';
   }
 }
-
-document.querySelector('.modal-close').addEventListener('click', () => {
-  document.getElementById('leaderModal').classList.remove('open');
-  document.body.style.overflow = '';
-});
 
 function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
 
